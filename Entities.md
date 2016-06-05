@@ -39,7 +39,7 @@ Answer is simple, [ntypes](https://github.com/piotrkowalczuk/ntypes) package imp
 ## Bidirectional
 
 Entity can be aware of relationships it belongs to.
-To create extra properties that can held related object(s) [WithBidirectional()](https://godoc.org/github.com/piotrkowalczuk/pqt#WithBidirectional) should be passed to the relationship definition e.g.:
+To create extra properties that can hold related object(s) [WithBidirectional()](https://godoc.org/github.com/piotrkowalczuk/pqt#WithBidirectional) should be passed to the relationship definition e.g.:
 
 ```go
 news_:= pqt.NewTable("news")
@@ -48,7 +48,7 @@ comment := pqt.NewTable("comment")
 comment.AddRelationship(pqt.ManyToOne(news, pqt.WithBidirectional()))
 ```
 
-Such definition will produce code like that:
+Such definition will produce code similar to this:
 
  ```go
  type newsEntity struct{
