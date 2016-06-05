@@ -34,7 +34,7 @@ type newsEntity struct{
 
 As we can see code generated for column that is null-able is different.
 Someone would ask, why do not use `sql.NullString` in that case.
-Answer is simple, `ntypes` package implements `driver.Valuer` and `sql.Scanner` interfaces but also supports protobuf.
+Answer is simple, [ntypes](https://github.com/piotrkowalczuk/ntypes) package implements `driver.Valuer` and `sql.Scanner` interfaces but also supports protobuf.
 
 ## Bidirectional
 
