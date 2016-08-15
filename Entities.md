@@ -1,5 +1,3 @@
-# Entities
-
 Entity is the most important part of the generated code. It reflects structure of the table and it relationships.
 Each entity gets name in format `<tableName>Entity`.
 
