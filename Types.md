@@ -1,5 +1,3 @@
-# Types
-
 Library by itself provide various types supported by postgres database.
 Here are some of them:
 
