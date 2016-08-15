@@ -1,5 +1,3 @@
-# Helpers
-
 ## Arrays
 
 Golang postgres driver do not support arrays natively, pqt comes with help:
