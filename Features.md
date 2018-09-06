@@ -42,6 +42,7 @@ It make easy to build switch statements using generated constraints.
 - `<table-name>Patch` - A structure used by `UpdateOneBy<primary-key>` method to modify existing entity.
 
 #### Data Access Layer
+
 - `<table-name>RepositoryBase` - Data access layer that exposes API to manipulate entities:
     - `Count` - Returns number of entities for given entity type.
     - `Find` - Returns collection of entities that match given expression.
@@ -60,7 +61,9 @@ It executes all methods during a single transaction.
 Additionally, it implements:
     - `Commit` - Commits underlying transaction, repository instance is useless after transaction is done.
     - `Rollback` - Rollbacks underlying transaction, same like with `Commit` repository instance is useless after transaction is done.
-- __data structures__:
+    
+#### Data Structures
+
 - `JSONArrayInt64` - wrapper for []int64, it generates JSONB compatible array `[]` instead of `{}`
 - `JSONArrayFloat64` - wrapper for []float64, it generates JSONB compatible array `[]` instead of `{}`
 - `JSONArrayString` - wrapper for []string, it generates JSONB compatible array `[]` instead of `{}`

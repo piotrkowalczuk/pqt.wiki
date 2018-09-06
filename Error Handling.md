@@ -1,3 +1,4 @@
+
 ## Constraints
 
 Each constraint within the schema will be represented by constant within go codebase.
