@@ -1,0 +1,48 @@
+- __schema definition__ - Allows to programmatically define the database schema. That includes:
+	- `schemas`
+	- `tables`
+	- `columns`
+	- `constraints`
+	- `relationships`
+- __sql generation__
+- __go generation__:
+    - __building blocks__:
+        - `Composer` - A builder-like object that keeps buffer and arguments but also tracks positional parameters.
+        - `ErrorConstraint` - Helper function that if possible, it extracts constraint from [pq.Error](https://godoc.org/github.com/lib/pq#Error). 
+        It make easy to build switch statements using generated constraints.
+        - `<table-name>Entity` - A struct that reflects single row within the database.
+            - `Prop` - Returns pointer to property by given name if exists, otherwise false.
+            - `Props` - Returns slice of pointers to properties that match given names (all if a not even single name is given).
+	    - `Scan<Entity>Rows` - A helper function that scans `*sql.Rows` into `[]*<table-name>Entity`.
+        - `<table-name>Iterator` - Interface returned by `FindIter` method. It is implemented by `<table-name>Rows` (that embeds `sql.Rows`).
+        - `constants`:
+            - complete names
+            - column names
+            - constraints - The library generates exact names of each constraint and corresponding constant. It makes handling query errors using `ErrorConstraint` helper function easy.
+        - `<table-name>Criteria` - An object that can be passed to the `Find` method, it allows creating complex queries.
+            - `<table-name>Or` - Utility function that joins `Criteria` using logical `OR` operator.
+            - `<table-name>And` - Utility function that joins `Criteria` using logical `AND` operator.
+        - `<table-name>Patch` - A structure used by `UpdateOneBy<primary-key>` method to modify existing entity.
+    - __data access layer__:
+        - `<table-name>RepositoryBase` - Data access layer that exposes API to manipulate entities:
+            - `Count` - Returns number of entities for given entity type.
+            - `Find` - Returns collection of entities that match given expression.
+            - `FindIter` - Works like `Find` but returns an `iterator`.
+            - `Insert` - Saves given entity in the database.
+            - `FindOneBy<primary-key>` - Retrieves a single object. It performs a lookup by primary key.
+            - `FindOneBy<unique-key>` - Retrieves a single object. It performs a lookup by unique key.
+            - `UpdateOneBy<primary-key>` - Modifies a single object. It performs a lookup by primary key.
+            - `UpdateOneBy<unique-key>` - Modifies a single object. It performs a lookup by unique key.
+            - `DeleteOneBy<primary-key>` - Deletes single entity, it performs a lookup by primary key.
+            - `Tx` - Instantiates `<table-name>RepositoryBaseTx` using given `*sql.Tx`.
+            - `BeginTx` - Works like `Tx`. It starts a new transaction under the hood.
+            - `RunInTransaction` - Executes user-defined function until transaction will succeed or it will exceed the number of possible attempts.
+        - `<table-name>RepositoryBaseTx` - A short-lived object that works in a similar way to __base__ version. 
+	It executes all methods during a single transaction. 
+	Additionally, it implements:
+	        - `Commit` - Commits underlying transaction, repository instance is useless after transaction is done.
+	        - `Rollback` - Rollbacks underlying transaction, same like with `Commit` repository instance is useless after transaction is done.
+    - __data structures__:
+        - `JSONArrayInt64` - wrapper for []int64, it generates JSONB compatible array `[]` instead of `{}`
+        - `JSONArrayFloat64` - wrapper for []float64, it generates JSONB compatible array `[]` instead of `{}`
+        - `JSONArrayString` - wrapper for []string, it generates JSONB compatible array `[]` instead of `{}`
