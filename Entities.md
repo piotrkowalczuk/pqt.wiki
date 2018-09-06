@@ -1,5 +1,5 @@
 Entity is the most important part of the generated code. It reflects structure of the table and it relationships.
-Each entity gets name in format `<tableName>Entity`.
+Each entity gets name in format `<TableName>Entity`.
 
 
 ## Basics
@@ -20,19 +20,18 @@ _ = pqt.NewTable("news").
 will produce such entity struct:
 
 ```go
-type newsEntity struct{
-	id int64
-	title string
-	content *ntypes.String
-	content string
-	createdAt time.Time
-	updatedAt *time.Time
+type NewsEntity struct{
+	ID int64
+	Title string
+	Content sql.NullString
+	Content string
+	CreatedAt time.Time
+	UpdatedAt pq.NullTime
 }
 ```
 
-As we can see code generated for column that is null-able is different.
-Someone would ask, why do not use `sql.NullString` in that case.
-Answer is simple, [ntypes](https://github.com/piotrkowalczuk/ntypes) package implements `driver.Valuer` and `sql.Scanner` interfaces but also supports protobuf.
+As we can see the code generated for the column that is null-able is different.
+The library is using `Null` types that are coming from [sql](https://golang.org/pkg/database/sql/) and [pq](http://godoc.org/github.com/lib/pq) package.
 
 ## Bidirectional
 
@@ -40,7 +39,7 @@ Entity can be aware of relationships it belongs to.
 To create extra properties that can hold related object(s) [WithBidirectional()](https://godoc.org/github.com/piotrkowalczuk/pqt#WithBidirectional) should be passed to the relationship definition e.g.:
 
 ```go
-news_:= pqt.NewTable("news")
+news := pqt.NewTable("news")
 comment := pqt.NewTable("comment")
 
 comment.AddRelationship(pqt.ManyToOne(news, pqt.WithBidirectional()))
@@ -49,13 +48,13 @@ comment.AddRelationship(pqt.ManyToOne(news, pqt.WithBidirectional()))
 Such definition will produce code similar to this:
 
  ```go
- type newsEntity struct{
- 	comments []*commentEntity
+ type NewsEntity struct{
+ 	Comments []*CommentEntity
  }
 
- type commentEntity struct {
- 	news *newsEntity
+ type CommentEntity struct {
+ 	News *NewsEntity
  }
  ```
 
- Those poprerties are not populated automatically.
+ Those properties are not populated automatically. To know more about making queries with joins visit this [page](Joins.md).
