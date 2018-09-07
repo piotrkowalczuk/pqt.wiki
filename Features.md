@@ -52,7 +52,7 @@ CREATE TABLE IF NOT EXISTS example.category (
     / SQL ...
 ```
 
-Everything in between comments `sql schema beginning` and `-- sql schema end` is a valid SQL code.
+Everything in between comments `-- sql schema beginning` and `-- sql schema end` is a valid SQL code.
 
 ### Golang
 
