@@ -64,6 +64,13 @@ Additionally, it implements:
     
 #### Data Structures
 
-- `JSONArrayInt64` - wrapper for []int64, it generates JSONB compatible array `[]` instead of `{}`
-- `JSONArrayFloat64` - wrapper for []float64, it generates JSONB compatible array `[]` instead of `{}`
-- `JSONArrayString` - wrapper for []string, it generates JSONB compatible array `[]` instead of `{}`
+- __Nullable__
+    - `NullByteaArray` - Wrapper around [pq.ByteaArray](https://godoc.org/github.com/lib/pq#ByteaArray) that follow `sql` package convention.
+    - `NullInt64Array` - Wrapper around [pq.Int64Array](https://godoc.org/github.com/lib/pq#Int64Array) that follow `sql` package convention.
+    - `NullFloat64Array` - Wrapper around [pq.Float64Array](https://godoc.org/github.com/lib/pq#Float64Array) that follow `sql` package convention.
+    - `NullStringArray` - Wrapper around [pq.StringArray](https://godoc.org/github.com/lib/pq#StringArray) that follow `sql` package convention.
+    - `NullBoolArray` - Wrapper around [pq.BoolArray](https://godoc.org/github.com/lib/pq#BoolArray) that follow `sql` package convention.
+- __JSON__
+    - `JSONArrayInt64` - Wrapper for []int64, it generates JSONB compatible array (`[]` instead of `{}`)
+    - `JSONArrayFloat64` - Wrapper for []float64, it generates JSONB compatible array (`[]` instead of `{}`)
+    - `JSONArrayString` - Wrapper for []string, it generates JSONB compatible array (`[]` instead of `{}`)
